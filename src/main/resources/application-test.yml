@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  redis:
+    host: localhost
+    port: 6379
+
+  cache:
+    type: none
+
+jwt:
+  secret: TestSecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong
+  expiration: 3600000
+  refresh-expiration: 86400000
+
+logging:
+  level:
+    com.property: DEBUG
+    org.springframework.security: DEBUG

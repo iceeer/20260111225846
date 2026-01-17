@@ -1,0 +1,220 @@
+2026-01-16 21:50:46 [main] INFO  c.p.PropertyManagementApplication - Starting PropertyManagementApplication using Java 17.0.17 with PID 34564 (C:\Users\iceeer\CodeBuddy\20260111225846\target\classes started by iceeer in C:\Users\iceeer\CodeBuddy\20260111225846)
+2026-01-16 21:50:46 [main] DEBUG c.p.PropertyManagementApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-01-16 21:50:46 [main] INFO  c.p.PropertyManagementApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 163 ms. Found 5 JPA repository interfaces.
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.property.repository.NoticeRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.property.repository.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.property.repository.PropertyRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.property.repository.RepairRequestRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.property.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 21:50:47 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 10 ms. Found 0 Redis repository interfaces.
+2026-01-16 21:50:48 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-01-16 21:50:48 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-16 21:50:48 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-01-16 21:50:48 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-16 21:50:48 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2105 ms
+2026-01-16 21:50:48 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-16 21:50:49 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.3.1.Final
+2026-01-16 21:50:49 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-01-16 21:50:49 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-16 21:50:49 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-16 21:50:50 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@490fbeaa
+2026-01-16 21:50:50 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-16 21:50:51 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-16 21:50:52 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-16 21:50:52 [main] DEBUG org.hibernate.SQL - 
+    create table notices (
+        id bigint not null auto_increment,
+        active bit,
+        attachments varchar(500),
+        content TEXT,
+        created_at datetime(6),
+        created_by bigint,
+        expiry_time datetime(6),
+        publish_time datetime(6),
+        status enum ('DRAFT','PUBLISHED','EXPIRED','WITHDRAWN'),
+        title varchar(255),
+        type enum ('ANNOUNCEMENT','MAINTENANCE','EMERGENCY','ACTIVITY','OTHER'),
+        updated_at datetime(6),
+        primary key (id)
+    ) engine=InnoDB
+2026-01-16 21:50:53 [main] DEBUG org.hibernate.SQL - 
+    create table payments (
+        id bigint not null auto_increment,
+        amount decimal(38,2),
+        created_at datetime(6),
+        due_date date,
+        owner_id bigint,
+        paid_amount decimal(38,2),
+        paid_date date,
+        payment_method varchar(255),
+        payment_no varchar(255),
+        penalty_amount decimal(38,2),
+        property_id bigint,
+        remarks varchar(255),
+        status enum ('UNPAID','PAID','OVERDUE','PARTIAL'),
+        transaction_no varchar(255),
+        type enum ('PROPERTY_FEE','PARKING_FEE','WATER_FEE','ELECTRIC_FEE','MAINTENANCE_FEE','OTHER'),
+        updated_at datetime(6),
+        primary key (id)
+    ) engine=InnoDB
+2026-01-16 21:50:54 [main] DEBUG org.hibernate.SQL - 
+    create table properties (
+        id bigint not null auto_increment,
+        active bit,
+        area decimal(38,2),
+        building_no varchar(255),
+        created_at datetime(6),
+        floor varchar(255),
+        layout varchar(255),
+        monthly_fee decimal(38,2) not null,
+        owner_id bigint,
+        parking_fee decimal(38,2),
+        property_no varchar(255) not null,
+        remarks varchar(255),
+        room_no varchar(255),
+        status enum ('VACANT','OCCUPIED','RENTED','MAINTENANCE'),
+        type enum ('RESIDENTIAL','COMMERCIAL','OFFICE','PARKING','STORAGE'),
+        unit_no varchar(255),
+        updated_at datetime(6),
+        primary key (id)
+    ) engine=InnoDB
+2026-01-16 21:50:55 [main] DEBUG org.hibernate.SQL - 
+    create table repair_requests (
+        id bigint not null auto_increment,
+        assigned_to varchar(255),
+        completed_time datetime(6),
+        contact_phone varchar(255),
+        created_at datetime(6),
+        description varchar(1000),
+        image_url varchar(255),
+        owner_id bigint,
+        priority enum ('LOW','NORMAL','HIGH','URGENT'),
+        property_id bigint,
+        request_no varchar(255),
+        result varchar(1000),
+        scheduled_time datetime(6),
+        status enum ('PENDING','ASSIGNED','IN_PROGRESS','COMPLETED','CANCELLED','CLOSED'),
+        title varchar(255),
+        type enum ('PLUMBING','ELECTRICAL','APPLIANCE','STRUCTURAL','OTHER'),
+        updated_at datetime(6),
+        primary key (id)
+    ) engine=InnoDB
+2026-01-16 21:50:56 [main] DEBUG org.hibernate.SQL - 
+    create table user_roles (
+        user_id bigint not null,
+        role varchar(255)
+    ) engine=InnoDB
+2026-01-16 21:50:56 [main] DEBUG org.hibernate.SQL - 
+    create table users (
+        id bigint not null auto_increment,
+        created_at datetime(6),
+        email varchar(255) not null,
+        enabled bit not null,
+        password varchar(255) not null,
+        phone varchar(20),
+        real_name varchar(255),
+        role enum ('ADMIN','MANAGER','RESIDENT'),
+        status enum ('ACTIVE','INACTIVE','LOCKED'),
+        updated_at datetime(6),
+        username varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+2026-01-16 21:50:57 [main] DEBUG org.hibernate.SQL - 
+    alter table properties 
+       drop index UK_quykc1dg5ld1egnu34p28ahx8
+2026-01-16 21:50:57 [main] DEBUG org.hibernate.SQL - 
+    alter table properties 
+       add constraint UK_quykc1dg5ld1egnu34p28ahx8 unique (property_no)
+2026-01-16 21:50:57 [main] DEBUG org.hibernate.SQL - 
+    alter table users 
+       drop index UK_6dotkott2kjsp8vw4d0m25fb7
+2026-01-16 21:50:58 [main] DEBUG org.hibernate.SQL - 
+    alter table users 
+       add constraint UK_6dotkott2kjsp8vw4d0m25fb7 unique (email)
+2026-01-16 21:50:58 [main] DEBUG org.hibernate.SQL - 
+    alter table users 
+       drop index UK_r43af9ap4edm43mmtq01oddj6
+2026-01-16 21:50:58 [main] DEBUG org.hibernate.SQL - 
+    alter table users 
+       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+2026-01-16 21:50:58 [main] DEBUG org.hibernate.SQL - 
+    alter table user_roles 
+       add constraint FKhfh9dx7w3ubf1co1vdev94g3f 
+       foreign key (user_id) 
+       references users (id)
+2026-01-16 21:50:59 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 21:50:59 [main] DEBUG c.p.security.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-01-16 21:50:59 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-16 21:51:01 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoint(s) beneath base path '/actuator'
+2026-01-16 21:51:01 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2b2bcb4a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@633c9699, org.springframework.security.web.context.SecurityContextHolderFilter@4bab64a2, org.springframework.security.web.header.HeaderWriterFilter@7618e4bf, org.springframework.web.filter.CorsFilter@56dc6b33, org.springframework.security.web.authentication.logout.LogoutFilter@5dc9cb99, com.property.security.JwtAuthenticationFilter@35ec9d29, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2c29342a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@25832704, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@31373fc1, org.springframework.security.web.session.SessionManagementFilter@6a1f63fd, org.springframework.security.web.access.ExceptionTranslationFilter@7e3559b4, org.springframework.security.web.access.intercept.AuthorizationFilter@197cf24e]
+2026-01-16 21:51:02 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-01-16 21:51:02 [main] INFO  c.p.PropertyManagementApplication - Started PropertyManagementApplication in 16.033 seconds (process running for 16.705)
+2026-01-16 21:51:02 [RMI TCP Connection(3)-192.168.0.123] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-16 21:51:02 [RMI TCP Connection(3)-192.168.0.123] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-01-16 21:51:02 [RMI TCP Connection(3)-192.168.0.123] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-01-16 21:51:03 [boundedElastic-1] WARN  o.s.b.a.d.r.RedisReactiveHealthIndicator - Redis health check failed
+org.springframework.data.redis.RedisConnectionFailureException: Unable to connect to Redis
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory$ExceptionTranslatingConnectionProvider.translateException(LettuceConnectionFactory.java:1805)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory$ExceptionTranslatingConnectionProvider.getConnection(LettuceConnectionFactory.java:1736)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory$SharedConnection.getNativeConnection(LettuceConnectionFactory.java:1538)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory$SharedConnection.lambda$getConnection$0(LettuceConnectionFactory.java:1518)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory.doInLock(LettuceConnectionFactory.java:1478)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory$SharedConnection.getConnection(LettuceConnectionFactory.java:1515)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory.getSharedReactiveConnection(LettuceConnectionFactory.java:1224)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory.getReactiveConnection(LettuceConnectionFactory.java:1099)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory.getReactiveConnection(LettuceConnectionFactory.java:130)
+	at reactor.core.publisher.MonoSupplier.call(MonoSupplier.java:67)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: io.lettuce.core.RedisConnectionException: Unable to connect to localhost/<unresolved>:6379
+	at io.lettuce.core.RedisConnectionException.create(RedisConnectionException.java:78)
+	at io.lettuce.core.RedisConnectionException.create(RedisConnectionException.java:56)
+	at io.lettuce.core.AbstractRedisClient.getConnection(AbstractRedisClient.java:350)
+	at io.lettuce.core.RedisClient.connect(RedisClient.java:215)
+	at org.springframework.data.redis.connection.lettuce.StandaloneConnectionProvider.lambda$getConnection$1(StandaloneConnectionProvider.java:112)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.springframework.data.redis.connection.lettuce.StandaloneConnectionProvider.getConnection(StandaloneConnectionProvider.java:112)
+	at org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory$ExceptionTranslatingConnectionProvider.getConnection(LettuceConnectionFactory.java:1734)
+	... 16 common frames omitted
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: getsockopt: localhost/127.0.0.1:6379
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:946)
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:337)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:334)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:776)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-01-16 21:55:11 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing POST /?guid=0042f239-5c58-4e9c-9b9e-021a10e62066
+2026-01-16 21:55:11 [http-nio-8080-exec-1] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-01-16 21:55:11 [http-nio-8080-exec-1] WARN  o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-01-16 21:55:11 [http-nio-8080-exec-1] ERROR c.p.s.JwtAuthenticationEntryPoint - Unauthorized error: Full authentication is required to access this resource
+2026-01-16 21:55:11 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing POST /error?guid=0042f239-5c58-4e9c-9b9e-021a10e62066
+2026-01-16 21:55:11 [http-nio-8080-exec-1] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-01-16 21:55:11 [http-nio-8080-exec-1] ERROR c.p.s.JwtAuthenticationEntryPoint - Unauthorized error: Full authentication is required to access this resource
+2026-01-16 22:10:11 [http-nio-8080-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing POST /?guid=0042f239-5c58-4e9c-9b9e-021a10e62066
+2026-01-16 22:10:11 [http-nio-8080-exec-8] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-01-16 22:10:11 [http-nio-8080-exec-8] ERROR c.p.s.JwtAuthenticationEntryPoint - Unauthorized error: Full authentication is required to access this resource
+2026-01-16 22:10:11 [http-nio-8080-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing POST /error?guid=0042f239-5c58-4e9c-9b9e-021a10e62066
+2026-01-16 22:10:11 [http-nio-8080-exec-8] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-01-16 22:10:11 [http-nio-8080-exec-8] ERROR c.p.s.JwtAuthenticationEntryPoint - Unauthorized error: Full authentication is required to access this resource
+2026-01-16 22:15:17 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 22:15:17 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-16 22:15:17 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
