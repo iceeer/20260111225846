@@ -335,6 +335,14 @@ k8s/                       # Kubernetes manifests
 stress-test/              # Load testing scripts
 ```
 
+## Mini Game
+
+A built-in Pac-Man mini game is available at:
+
+- `GET /pacman.html`
+
+Open `http://localhost:8080/pacman.html` after starting the application.
+
 ## Contributing
 
 1. Fork the repository
